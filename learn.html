@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How your portfolio works · Parv Shrivastava</title>
+<link rel="stylesheet" href="dist/style.css">
+<style>
+main{width:min(90%,60rem);margin:3rem auto 5rem}
+h1{font-size:clamp(2.3rem,6vw,4rem);margin:.4em 0;letter-spacing:-.055em}
+h2{font-size:1.7rem;margin-bottom:1rem}
+section{border-top:var(--rule);margin-top:2rem;padding-top:2rem}
+p{max-width:72ch;margin-bottom:1rem;font-size:1.08rem}
+.lab{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:2rem}
+label{display:block;font-weight:700}
+input,select,button{display:block;font:inherit;border:var(--rule);border-radius:.5rem;padding:.45rem .75rem;background:white;color:var(--ink);margin:.3rem 0 1rem;width:100%}
+button{background:var(--lilac);cursor:pointer;font-weight:650}
+a{text-decoration:underline;text-underline-offset:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#252229;color:#f4edff;padding:1rem;border-radius:.65rem;line-height:1.55}
+code{font: .97rem/1.5 Consolas,monospace;overflow-wrap:anywhere}
+article h3{overflow-wrap:anywhere}
+article p{margin:0}
+article details p{margin-top:.8rem}
+article summary{gap:.6rem}
+.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.layout b{padding:1rem;border:var(--rule);border-radius:.6rem;background:#e7ddf9}
+.layout b+b{background:#dceddf}
+.layout.narrow{grid-template-columns:1fr;max-width:24rem}
+@media(max-width:700px){.lab{grid-template-columns:1fr;gap:.75rem}}
+</style>
+</head>
+<body>
+<main>
+<p class="label">Local workshop · Parv’s portfolio</p>
+<h1>How your portfolio works</h1>
+<p>Try a change below and watch the example update. These controls only change this page in memory. You can experiment without affecting <a href="dist/index.html">your portfolio</a>.</p>
+<section>
+<h2>Change a project card</h2>
+<p>HTML gives the card its content. A CSS class selects the colour. Change either field, then open the case study and watch the HTML below.</p>
+<div class="lab">
+<form id="controls">
+<label for="title">Project title</label>
+<input id="title" type="text" maxlength="35" value="CoughGPT">
+<label for="tint">CSS class</label>
+<select id="tint"><option value="yellow">yellow</option><option value="blue">blue</option></select>
+<button type="reset">Reset example</button>
+</form>
+<article class="yellow" id="sample">
+<img src="dist/assets/chat.svg" width="144" height="128" alt="">
+<p class="label">Applied AI</p>
+<h3>CoughGPT</h3>
+<p>A multilingual prototype that classifies symptom descriptions.</p>
+<details><summary>Case study</summary><p>The classifier predicts a category. A separate model explains the prediction.</p></details>
+</article>
+</div>
+<pre><code id="markup"></code></pre>
+<p>Find <code>&lt;article class="yellow"&gt;</code> in <a href="dist/index.html#projects">dist/index.html</a> using your editor. The browser adds the <code>open</code> attribute to <code>&lt;details&gt;</code> when you click its summary. The CSS selector <code>details[open] summary::before</code> switches the plus to a minus. The browser handles this even with JavaScript disabled.</p>
+</section>
+<section>
+<h2>See why the cards stack on phones</h2>
+<p>The real site uses CSS Grid. The rule below starts with two equal columns. When the browser is 790 pixels wide or narrower, the second rule takes over. Use the slider to simulate that change.</p>
+<label for="width">Simulated screen width · <output id="size" for="width"></output></label>
+<input id="width" type="range" min="320" max="1440" step="10" value="1020">
+<div class="layout"><b>CoughGPT</b><b>ShiftSem</b></div>
+<pre><code>.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 790px) {
+  .projects { grid-template-columns: 1fr; }
+}</code></pre>
+<p>To see the real effect, resize your portfolio window. Look for the responsive layouts section in <code>dist/style.css</code>. Try changing 790 to 850, save, refresh and compare at 820 pixels. Undo the edit when you’re done.</p>
+</section>
+<section>
+<h2>Trace the clock and navigation</h2>
+<p>The Work link uses <code>href="#work"</code>. The browser finds <code>id="work"</code> and scrolls there. The clock uses JavaScript because the time changes while the page is open.</p>
+<pre><code>const clock = document.querySelector('#clock');
+const localTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit'
+});
+clock.textContent = localTime.format(new Date()) + ' IST';</code></pre>
+<p>In <code>dist/site.js</code>, <code>showTime()</code> runs on load. Then <code>setInterval(showTime, 15000)</code> runs it every 15 seconds. Your visitor’s browser supplies the current time.</p>
+</section>
+<section>
+<h2>Edit and preview on your computer</h2>
+<p>Open the <strong>Resume and Stuff</strong> folder in your editor. If the preview is already running, save your change and refresh the browser. Otherwise, run this in PowerShell from that folder.</p>
+<pre><code>node portfolio/preview.cjs</code></pre>
+<p>Open <a href="http://127.0.0.1:8078/">the local preview</a>. The Node script serves files on this computer. Press Ctrl+C in the terminal to stop a server you started. Your public site only needs the contents of <code>portfolio/dist</code>.</p>
+<h2>Rebuild the public résumé</h2>
+<p>Edit the separate public source <code>portfolio/resume/Parv-Shrivastava.tex</code>. The following commands compile it with the local TeX cache and list the embedded links.</p>
+<pre><code>tectonic -C --outdir output/pdf portfolio/resume/Parv-Shrivastava.tex
+pdfinfo -url output/pdf/Parv-Shrivastava.pdf</code></pre>
+<p>Check the PDF for private details and unwanted links. After review, replace the website copy with the command below. Both résumé links use this one file.</p>
+<pre><code>Copy-Item -LiteralPath output/pdf/Parv-Shrivastava.pdf -Destination portfolio/dist/Parv-Shrivastava.pdf</code></pre>
+</section>
+<section>
+<h2>How publication will work after review</h2>
+<p><strong>GitHub stores the changes.</strong> Only the files inside <code>portfolio/dist</code> will go into the private personal repository, with <code>index.html</code> at its root. A commit records a version. A push sends commits to GitHub.</p>
+<p><strong>Vercel serves the page.</strong> Import that repository, choose the Other preset, leave the build command empty and use the repository root for output. A separate branch allows a preview before merging into the production branch. Anyone able to load a published page can read its HTML and download its PDF. A private repository protects the change history.</p>
+<p><strong>Spaceship connects the name.</strong> Add <code>parvshrivastava.in</code> and <code>www.parvshrivastava.in</code> in Vercel, use its exact DNS values at Spaceship, preserve unrelated records, then check HTTPS and the redirect on both addresses.</p>
+<p><a href="https://vercel.com/docs/git">Git deployment guide</a> · <a href="https://vercel.com/docs/builds/configure-a-build">Build settings</a> · <a href="https://vercel.com/docs/domains/working-with-domains/add-a-domain">Domain setup</a></p>
+</section>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const sample = get('sample');
+const study = sample.querySelector('details');
+function refresh(){
+  sample.className = get('tint').value;
+  sample.querySelector('h3').textContent = get('title').value || 'Untitled';
+  get('markup').textContent = '<article class="' + sample.className + '">\n  ' +
+    sample.querySelector('h3').outerHTML + '\n  <details' + (study.open ? ' open' : '') +
+    '>\n    <summary>Case study</summary>\n    <p>…</p>\n  </details>\n</article>';
+}
+function resize(){
+  const width = Number(get('width').value);
+  document.querySelector('.layout').classList.toggle('narrow',width <= 790);
+  get('size').textContent = width + ' px';
+}
+get('controls').addEventListener('input', refresh);
+get('controls').addEventListener('submit', event => event.preventDefault());
+get('controls').addEventListener('reset', () => {study.open=false; requestAnimationFrame(refresh)});
+study.addEventListener('toggle',refresh);
+get('width').addEventListener('input',resize);
+refresh();
+resize();
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,92 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=18mm,right=18mm,top=18mm,bottom=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{xcolor,enumitem,iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdfauthor={Parv Shrivastava},pdftitle={Parv Shrivastava - Applied AI and Python Backend Engineering}}
+\definecolor{navy}{HTML}{162F48}
+\definecolor{slate}{HTML}{344C60}
+\definecolor{linecolour}{HTML}{8399A9}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlist[itemize]{leftmargin=13pt,labelsep=6pt,label=\textbullet,
+  topsep=5pt,itemsep=5.5pt,parsep=0pt,partopsep=0pt}
+\newcommand{\ressection}[1]{%
+  \par\addvspace{17pt}%
+  {\sffamily\bfseries\color{navy}\fontsize{11.7}{14}\selectfont
+    \MakeUppercase{#1}\enspace
+    {\color{linecolour}\leaders\hrule height 3.65pt depth -3.15pt\hfill}\kern0pt\par}%
+  \nobreak\vspace{7pt}}
+\newcommand{\divider}{\enspace\textcolor{linecolour}{\textbar}\enspace}
+\newcommand{\skill}[2]{\textbf{#1}\quad #2\par\vspace{4pt}}
+\newcommand{\project}[2]{%
+  \par\addvspace{10pt}%
+  \textbf{#1}\divider{\itshape #2}\hfill
+  {\small\color{slate}\href{https://github.com/parvv-24/#1}{github.com/parvv-24/#1}}\par\nobreak
+  \vspace{0pt}}
+\begin{document}
+\raggedright
+\fontsize{11.5}{15}\selectfont
+
+% Contact
+{\centering
+  {\fontsize{28}{31}\selectfont\bfseries\color{navy}Parv Shrivastava\par}
+  \vspace{2pt}
+{\sffamily\fontsize{11}{13}\selectfont\color{slate}Applied AI \& Python Backend Engineering\par}
+\vspace{4pt}
+  {\sffamily\fontsize{10.7}{13}\selectfont
+    \href{mailto:parv2410shri@gmail.com}{parv2410shri@gmail.com}\divider
+    \href{https://www.linkedin.com/in/parv-shrivastava/}{linkedin.com/in/parv-shrivastava}\divider
+    \href{https://github.com/parvv-24}{github.com/parvv-24}\par}
+}
+\ressection{Professional Experience}
+{\fontsize{13}{16}\selectfont\bfseries Nervesparks India Pvt. Ltd.}\hfill Delhi, India\par
+\textbf{Associate AI Admin}\hfill Jan 2026 -- Present\par
+\vspace{4pt}
+Led the design and deployment of two AI products and worked with clients to define requirements.\par
+\vspace{8pt}
+\textbf{Document Intelligence}\divider{\small\itshape Python, FastAPI, Celery, OpenCV}\par
+\begin{itemize}
+  \item Built an API that extracts structured data from documents and spreadsheets. Added source references and validation checks so reviewers can investigate discrepancies.
+\end{itemize}
+\vspace{3pt}
+\textbf{AI Spend \& ROI Analytics}\divider{\small\itshape FastAPI, PostgreSQL, Redis, React, TypeScript}\par
+\begin{itemize}
+  \item Built dashboards for finance teams to compare AI spending with the estimated value of time saved across departments.
+\end{itemize}
+
+\ressection{Personal Projects}
+\project{CoughGPT}{Multilingual symptom classifier}
+\begin{itemize}
+  \item Trained a 41-class logistic regression model on symptom descriptions represented as 100-dimensional FastText vectors.
+  \item Built a Streamlit interface backed by a FastAPI service that loads the trained model at startup.
+  \item Separated classification from explanation. The classifier predicts a category, and a language model generates an explanation for translation into the user's language.
+\end{itemize}
+
+\project{ShiftSem}{Android moving cost estimator}
+\begin{itemize}
+  \item Built a Java app that estimates moving costs from the straight-line distance between two locations, the number of boxes and the user's packing choices.
+  \item Added Firebase sign-in and a booking screen where users can select a moving date.
+\end{itemize}
+
+\ressection{Technical Skills}
+\skill{Languages}{Python, SQL, TypeScript, Java}
+\skill{Frameworks}{FastAPI, Pydantic, SQLAlchemy, React, Streamlit}
+\skill{Applied AI}{LLM evaluation, LangGraph, Langfuse, OpenCV, scikit-learn, FastText}
+\skill{Data \& infrastructure}{PostgreSQL, Redis, Celery, Firestore, Google Cloud Storage}
+\skill{Engineering tools}{Git, Docker, GitHub Actions, pytest, Alembic, OpenTelemetry}
+
+\ressection{Education}
+\textbf{Bennett University}, Greater Noida\hfill Aug 2023 -- Jun 2026\par
+Bachelor of Computer Applications (BCA), Minor in Artificial Intelligence\hfill \textbf{CGPA 8.5/10}\par
+\end{document}
