@@ -80,22 +80,23 @@ clock.textContent = localTime.format(new Date()) + ' IST';</code></pre>
 </section>
 <section>
 <h2>Edit and preview on your computer</h2>
-<p>Open the <strong>Resume and Stuff</strong> folder in your editor. If the preview is already running, save your change and refresh the browser. Otherwise, run this in PowerShell from that folder.</p>
-<pre><code>node portfolio/preview.cjs</code></pre>
-<p>Open <a href="http://127.0.0.1:8078/">the local preview</a>. The Node script serves files on this computer. Press Ctrl+C in the terminal to stop a server you started. Your public site only needs the contents of <code>portfolio/dist</code>.</p>
+<p>Open the <strong>portfolio</strong> folder in your editor. If the preview is already running, save your change and refresh the browser. Otherwise, run this in PowerShell from that folder.</p>
+<pre><code>node preview.cjs</code></pre>
+<p>Open <a href="http://127.0.0.1:8078/">the local preview</a>. The Node script serves files on this computer. Press Ctrl+C in the terminal to stop the server. Your public site only needs the contents of <code>dist</code>.</p>
 <h2>Rebuild the public résumé</h2>
-<p>Edit the separate public source <code>portfolio/resume/Parv-Shrivastava.tex</code>. The following commands compile it with the local TeX cache and list the embedded links.</p>
-<pre><code>tectonic -C --outdir output/pdf portfolio/resume/Parv-Shrivastava.tex
+<p>Edit <code>resume/Parv-Shrivastava.tex</code>. The following commands compile it with the local TeX cache and list the embedded links.</p>
+<pre><code>New-Item -ItemType Directory -Force -Path output/pdf
+tectonic -C --outdir output/pdf resume/Parv-Shrivastava.tex
 pdfinfo -url output/pdf/Parv-Shrivastava.pdf</code></pre>
 <p>Check the PDF for private details and unwanted links. After review, replace the website copy with the command below. Both résumé links use this one file.</p>
-<pre><code>Copy-Item -LiteralPath output/pdf/Parv-Shrivastava.pdf -Destination portfolio/dist/Parv-Shrivastava.pdf</code></pre>
+<pre><code>Copy-Item -LiteralPath output/pdf/Parv-Shrivastava.pdf -Destination dist/Parv-Shrivastava.pdf</code></pre>
 </section>
 <section>
-<h2>How publication will work after review</h2>
-<p><strong>GitHub stores the changes.</strong> Only the files inside <code>portfolio/dist</code> will go into the private personal repository, with <code>index.html</code> at its root. A commit records a version. A push sends commits to GitHub.</p>
-<p><strong>Vercel serves the page.</strong> Import that repository, choose the Other preset, leave the build command empty and use the repository root for output. A separate branch allows a preview before merging into the production branch. Anyone able to load a published page can read its HTML and download its PDF. A private repository protects the change history.</p>
-<p><strong>Spaceship connects the name.</strong> Add <code>parvshrivastava.in</code> and <code>www.parvshrivastava.in</code> in Vercel, use its exact DNS values at Spaceship, preserve unrelated records, then check HTTPS and the redirect on both addresses.</p>
-<p><a href="https://vercel.com/docs/git">Git deployment guide</a> · <a href="https://vercel.com/docs/builds/configure-a-build">Build settings</a> · <a href="https://vercel.com/docs/domains/working-with-domains/add-a-domain">Domain setup</a></p>
+<h2>Publish with GitHub Pages</h2>
+<p>The <a href="https://github.com/parvv-24/portfolio">repository</a> is public. Anyone can read the files and history, including the résumé source. Review changes before committing them.</p>
+<p>Push changes to <code>dist/</code> on <code>main</code> to publish. The <a href="https://github.com/parvv-24/portfolio/actions/workflows/pages.yml">Publish portfolio workflow</a> uploads only that folder. Check the latest run for the deployment status.</p>
+<p>Set <code>parvshrivastava.in</code> as the custom domain in <a href="https://github.com/parvv-24/portfolio/settings/pages">Pages settings</a> before pointing DNS at GitHub. In Spaceship Advanced DNS, use GitHub’s four A records for <code>@</code> and a CNAME from <code>www</code> to <code>parvv-24.github.io</code>. Keep unrelated records, including email and domain verification records.</p>
+<p>Once the certificate is ready, enable <strong>Enforce HTTPS</strong> in Pages settings. Check that <code>https://www.parvshrivastava.in</code> redirects to <code>https://parvshrivastava.in</code>. See <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site">GitHub’s DNS instructions</a> for the current addresses.</p>
 </section>
 </main>
 <script>

@@ -424,8 +424,11 @@ details p {
 }
 
 article p.stack {
+  border-top: 1px solid #201c2440;
+  padding-top: 1rem;
+  margin-top: 1.25rem;
   font-weight: 650;
-  font-size: .97rem;
+  font-size: .94rem;
 }
 
 article:has(.repo) details:not([open]) {
@@ -532,12 +535,6 @@ dt {
 .work-projects p:not(.label) {
   grid-column: 1 / -1;
   margin-top: 1.25rem;
-}
-
-.work-projects p.stack {
-  border-top: 1px solid #201c2440;
-  padding-top: 1rem;
-  font-size: .94rem;
 }
 
 .yellow { --tint: #faebca; }

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parv Shrivastava — Applied AI &amp; Python Backend Engineer</title>
-<meta name="description" content="Parv Shrivastava builds Python APIs and applied AI systems in Delhi. Explore his work in document processing and AI cost analytics, alongside CoughGPT and ShiftSem.">
+<meta name="description" content="Parv Shrivastava is an applied AI and Python backend engineer in Delhi. Explore his document extraction API, AI spending dashboards and personal projects.">
 <meta name="theme-color" content="#faf9f4">
-<meta property="og:title" content="Parv Shrivastava — Applied AI &amp; Backend Engineer">
-<meta property="og:description" content="Document intelligence, AI analytics and personal projects by Parv Shrivastava.">
+<meta property="og:title" content="Parv Shrivastava — Applied AI &amp; Python Backend Engineer">
+<meta property="og:description" content="Explore the Python API I built for document review, my AI spending dashboards at Nervesparks and the code behind my personal projects.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,7 +34,7 @@
       <div class="location"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Delhi, India <span aria-hidden="true">/</span> <time id="clock">IST</time></div>
       <h1 id="intro">Hi, I’m <span>Parv<svg aria-hidden="true" viewBox="0 0 240 24" preserveAspectRatio="none"><path d="M3 17Q86 -4 228 5Q245 8 232 12Q130 11 21 23Q-1 26 3 17Z"/></svg></span>.</h1>
       <p class="role">Applied AI &amp; Backend Engineer</p>
-      <p class="summary">I build Python APIs that turn documents into structured data and help teams track the cost of running AI applications.</p>
+      <p class="summary">At Nervesparks, I built a Python API for extracting data from documents and a dashboard for comparing AI costs with time saved.</p>
       <div class="actions">
         <a class="btn primary" href="#work"><svg><use href="#folder"/></svg>View my work</a>
         <a href="https://github.com/parvv-24" aria-label="GitHub" title="GitHub"><svg><use href="#github"/></svg></a>
@@ -50,22 +50,22 @@
       <div class="job">
         <h3>Associate AI Admin</h3>
         <p class="job-meta"><strong>Nervesparks India Pvt. Ltd.</strong> <span>Jan 2026 – present</span></p>
-        <p>I worked directly with clients to define requirements and led the design and deployment of two AI products at Nervesparks.</p>
+        <p>I worked with clients to define what they needed from two AI products, then led the design and deployment of both.</p>
       </div>
     </div>
     <div class="projects work-projects">
       <article class="lilac">
         <img src="assets/docs.svg" width="144" height="128" alt="">
-        <p class="label">Nervesparks</p>
+        <p class="label">Extraction API</p>
         <h3>Document Intelligence</h3>
-        <p>I built an API that extracts fields from documents and spreadsheets. Reviewers can trace a value back to its source and check flagged discrepancies before using the data.</p>
+        <p>My API extracts fields from documents and spreadsheets. I added validation checks that flag discrepancies and source references so reviewers can verify each value against the original.</p>
         <p class="stack">Python · FastAPI · Celery · OpenCV</p>
       </article>
       <article class="green">
         <img src="assets/spend.svg" width="144" height="128" alt="">
-        <p class="label">Nervesparks</p>
+        <p class="label">Finance dashboards</p>
         <h3>AI Spend &amp; ROI Analytics</h3>
-        <p>I built dashboards that help finance teams compare AI spending with the estimated value of time saved. Teams can break down the results by department and see where AI is paying off.</p>
+        <p>Does the time a team saves justify what it spends on AI? I built dashboards that let finance teams compare each department’s AI costs with the estimated value of the hours it saves.</p>
         <p class="stack">FastAPI · PostgreSQL · Redis · React · TypeScript</p>
       </article>
     </div>
@@ -80,14 +80,13 @@
         <img src="assets/chat.svg" width="144" height="128" alt="">
         <p class="label">Applied AI</p>
         <h3>CoughGPT</h3>
-        <p>A prototype that classifies symptoms and explains each prediction in the user’s language.</p>
-        <details><summary>Case study</summary>
-          <h4>Two jobs, two models</h4>
-          <p>The classifier makes the prediction before the language model writes a word. I used FastText to represent a symptom description as a vector of 100 numbers, then trained a logistic regression model to choose among 41 categories.</p>
-          <h4>From prediction to explanation</h4>
-          <p>The Streamlit interface sends requests to a FastAPI service. The service loads the classifier at startup. A language model writes the explanation, which the app translates into the user’s language.</p>
-          <p>This is a machine learning experiment. It hasn’t been clinically validated.</p>
-          <p class="stack">Python · scikit-learn · FastText · FastAPI · Streamlit</p>
+        <p>I trained a classifier to sort symptom descriptions into 41 categories. The prototype explains each prediction in the user’s language. It hasn’t been clinically validated.</p>
+        <p class="stack">Python · scikit-learn · FastText · FastAPI · Streamlit</p>
+        <details><summary>How it works</summary>
+          <h4>Classifying the description</h4>
+          <p>I used FastText to turn each description into a 100-dimensional vector and trained a logistic regression model on those vectors. The FastAPI service loads the trained model once at startup.</p>
+          <h4>Explaining the result</h4>
+          <p>When someone submits a description through Streamlit, the classifier picks a category first. A separate language model explains that result. The app then translates the explanation into the user’s language.</p>
         </details>
         <a class="repo" href="https://github.com/parvv-24/CoughGPT" aria-label="View CoughGPT on GitHub"><svg><use href="#github"/></svg>View on GitHub</a>
       </article>
@@ -95,14 +94,13 @@
         <img src="assets/box.svg" width="144" height="128" alt="">
         <p class="label">Android</p>
         <h3>ShiftSem</h3>
-        <p>An Android app that helps people estimate the cost of a move and see how packing choices affect the price.</p>
-        <details><summary>Case study</summary>
-          <h4>What changes the estimate?</h4>
-          <p>Two moves between the same addresses can cost different amounts. I built a calculator in Java that takes the number of boxes and packing options into account alongside distance.</p>
-          <h4>Where the estimate falls short</h4>
-          <p>The calculator uses straight-line distance. If a river separates two neighbourhoods and the nearest bridge is several kilometres away, the actual drive can be much longer. A routing service would make the estimate more useful in that case.</p>
-          <p>The app also supports Firebase sign-in and date selection for a booking.</p>
-          <p class="stack">Java · Android · Firebase</p>
+        <p>I built an Android app that helps students budget for a move. It estimates costs from distance, box count and packing options, then lets students pick a moving date.</p>
+        <p class="stack">Java · Android · Firebase</p>
+        <details><summary>How it works</summary>
+          <h4>From estimate to booking</h4>
+          <p>Changing the box count or packing options changes the estimate even when the addresses stay the same. I wrote the calculator in Java and added Firebase sign-in and a booking screen with a date picker.</p>
+          <h4>Where distance gets tricky</h4>
+          <p>The calculator uses straight-line distance. Two homes across a river can be close on a map but kilometres apart by road. Using a routing service would account for the drive to the nearest bridge.</p>
         </details>
         <a class="repo" href="https://github.com/parvv-24/ShiftSem" aria-label="View ShiftSem on GitHub"><svg><use href="#github"/></svg>View on GitHub</a>
       </article>
@@ -113,20 +111,23 @@
     <dl class="skills">
       <div><dt>Languages</dt><dd>Python, SQL, TypeScript, Java</dd></div>
       <div><dt>Backend</dt><dd>FastAPI, Pydantic, SQLAlchemy, Celery</dd></div>
-      <div><dt>Applied AI</dt><dd>scikit-learn, FastText, OpenCV, LangGraph, Langfuse</dd></div>
-      <div><dt>Data &amp; tools</dt><dd>PostgreSQL, Redis, Docker, GitHub Actions, pytest</dd></div>
+      <div><dt>Applied AI</dt><dd>LLM evaluation, LangGraph, Langfuse, OpenCV, scikit-learn, FastText</dd></div>
+      <div><dt>Data</dt><dd>PostgreSQL, Redis, Firestore, Google Cloud Storage</dd></div>
+      <div><dt>Tools</dt><dd>Docker, GitHub Actions, pytest, Alembic, OpenTelemetry</dd></div>
     </dl>
   </section>
   <section class="wrap section split" id="about">
     <h2>About me</h2>
     <div>
-      <p>I’m Parv, a backend engineer based in Delhi. I studied Computer Applications at Bennett University, with a minor in Artificial Intelligence.</p>
-      <p>My work spans model evaluation and the software around it. I’ve integrated external tools into AI workflows and added tracing so engineers can investigate unexpected responses.</p>
+      <p>When an AI system gives a surprising answer, I want to know which step led to it. That’s why I’ve added tracing to AI workflows so engineers can follow tool calls and investigate unexpected results.</p>
+      <p>I studied Computer Applications at Bennett University in Greater Noida, with a minor in Artificial Intelligence. I’m now based in Delhi.</p>
     </div>
   </section>
   <section class="wrap section split" id="contact">
     <h2>Get in touch</h2>
-    <div><a class="email" href="mailto:parv2410shri@gmail.com">parv2410shri@gmail.com</a>
+    <div>
+      <p>Have a question about a project or a role in applied AI or Python backend engineering? Send me an email.</p>
+      <a class="email" href="mailto:parv2410shri@gmail.com">parv2410shri@gmail.com</a>
       <div class="links"><a href="https://github.com/parvv-24">GitHub</a><a href="https://www.linkedin.com/in/parv-shrivastava/">LinkedIn</a><a href="Parv-Shrivastava.pdf" download>Download résumé</a></div>
     </div>
   </section>
