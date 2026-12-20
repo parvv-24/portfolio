@@ -83,13 +83,8 @@ clock.textContent = localTime.format(new Date()) + ' IST';</code></pre>
 <p>Open the <strong>portfolio</strong> folder in your editor. If the preview is already running, save your change and refresh the browser. Otherwise, run this in PowerShell from that folder.</p>
 <pre><code>node preview.cjs</code></pre>
 <p>Open <a href="http://127.0.0.1:8078/">the local preview</a>. The Node script serves files on this computer. Press Ctrl+C in the terminal to stop the server. Your public site only needs the contents of <code>dist</code>.</p>
-<h2>Rebuild the public résumé</h2>
-<p>Edit <code>resume/Parv-Shrivastava.tex</code>. The following commands compile it with the local TeX cache and list the embedded links.</p>
-<pre><code>New-Item -ItemType Directory -Force -Path output/pdf
-tectonic -C --outdir output/pdf resume/Parv-Shrivastava.tex
-pdfinfo -url output/pdf/Parv-Shrivastava.pdf</code></pre>
-<p>Check the PDF for private details and unwanted links. After review, replace the website copy with the command below. Both résumé links use this one file.</p>
-<pre><code>Copy-Item -LiteralPath output/pdf/Parv-Shrivastava.pdf -Destination dist/Parv-Shrivastava.pdf</code></pre>
+<h2>Keep the résumé private</h2>
+<p>The <strong>Get in touch</strong> button links to <code>#contact</code>. Keep personal résumés outside the repository. Any file in <code>dist/</code> is accessible by its URL after deployment, even if no page links to it.</p>
 </section>
 <section>
 <h2>Publish with GitHub Pages</h2>
